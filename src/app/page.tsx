@@ -1,65 +1,119 @@
-import Image from "next/image";
+import { Navbar } from "@/components/navbar";
+import { Footer } from "@/components/footer";
+import { Hero } from "@/components/hero";
+import { SummarizerForm } from "@/components/summarizer-form";
+import { 
+  Zap, 
+  Shield, 
+  Settings, 
+  BarChart3, 
+  Type, 
+  Layers 
+} from "lucide-react";
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+    <>
+      <Navbar />
+      <main className="flex-grow">
+        <Hero />
+        
+        {/* Summarizer Section */}
+        <section className="container px-4 py-12 md:py-24 border-t border-border/40">
+          <div className="flex flex-col items-center text-center mb-12">
+            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">Try SummarizeAI</h2>
+            <p className="mt-4 text-muted-foreground max-w-[600px]">
+              Experience the power of our advanced LLM. Select your mode and tone, and let AI do the heavy lifting.
+            </p>
+          </div>
+          <SummarizerForm />
+        </section>
+
+        {/* Features Section */}
+        <section id="features" className="container px-4 py-24 border-t border-border/40">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <FeatureCard 
+              icon={<Zap className="h-10 w-10 text-primary" />}
+              title="Lightning Fast"
+              description="Get summaries in milliseconds powered by Groq's high-speed inference engine."
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+            <FeatureCard 
+              icon={<Settings className="h-10 w-10 text-primary" />}
+              title="Customizable Modes"
+              description="Choose between short, detailed, or bulleted summaries to get exactly what you need."
+            />
+            <FeatureCard 
+              icon={<Type className="h-10 w-10 text-primary" />}
+              title="Tone Adjustment"
+              description="Adapt the summary tone to be professional, simple, or student-friendly."
+            />
+            <FeatureCard 
+              icon={<Shield className="h-10 w-10 text-primary" />}
+              title="Secure & Private"
+              description="Your data is processed securely and never stored on our servers permanently."
+            />
+            <FeatureCard 
+              icon={<Layers className="h-10 w-10 text-primary" />}
+              title="History Tracking"
+              description="Access your recent summaries anytime with built-in local history management."
+            />
+            <FeatureCard 
+              icon={<BarChart3 className="h-10 w-10 text-primary" />}
+              title="Character Counting"
+              description="Keep track of your input length with real-time character counting."
+            />
+          </div>
+        </section>
+
+        {/* How it Works */}
+        <section id="how-it-works" className="bg-muted/30 py-24">
+          <div className="container px-4">
+            <div className="text-center mb-16">
+              <h2 className="text-3xl font-bold tracking-tight">How it Works</h2>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
+              <Step 
+                number="1"
+                title="Paste Text"
+                description="Copy and paste the long text you want to summarize into the input field."
+              />
+              <Step 
+                number="2"
+                title="Configure AI"
+                description="Select your preferred summary length and tone adjustment settings."
+              />
+              <Step 
+                number="3"
+                title="Get Summary"
+                description="Click generate and watch our AI create a perfect summary in seconds."
+              />
+            </div>
+          </div>
+        </section>
       </main>
+      <Footer />
+    </>
+  );
+}
+
+function FeatureCard({ icon, title, description }: { icon: React.ReactNode, title: string, description: string }) {
+  return (
+    <div className="flex flex-col p-8 rounded-2xl border border-border/40 bg-card/50 backdrop-blur-sm hover:border-primary/40 transition-colors shadow-sm">
+      <div className="mb-4">{icon}</div>
+      <h3 className="text-xl font-bold mb-2">{title}</h3>
+      <p className="text-muted-foreground">{description}</p>
+    </div>
+  );
+}
+
+function Step({ number, title, description }: { number: string, title: string, description: string }) {
+  return (
+    <div className="flex flex-col items-center text-center">
+      <div className="h-12 w-12 rounded-full bg-primary flex items-center justify-center text-primary-foreground font-bold text-xl mb-6 shadow-lg shadow-primary/20">
+        {number}
+      </div>
+      <h3 className="text-xl font-bold mb-4">{title}</h3>
+      <p className="text-muted-foreground max-w-[250px]">{description}</p>
     </div>
   );
 }
